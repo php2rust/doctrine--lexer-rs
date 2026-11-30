@@ -1,0 +1,6 @@
+# Upstream packages: the Doctrine ORM releases symfony/demo f42980c installs
+# (its composer.lock). doctrine/dbal is php2rust-doctrine-dbal's (a git
+# dependency); it is not fetched here.
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+doctrine/lexer	3.0.3	71d305eaa6480d3d3460c7d053d1da7749fa9cca	https://github.com/doctrine/lexer.git
