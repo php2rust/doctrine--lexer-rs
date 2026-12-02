@@ -53,7 +53,7 @@ impl TokenType for PhpString {
 
 /// `Doctrine\Common\Lexer\Token`: `T` is the type, `V` the value
 /// (`string|int|float|bool`; by default a PHP [`Value`]).
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Token<T, V = Value> {
     /// The string value of the token in the input string
     pub value: V,
