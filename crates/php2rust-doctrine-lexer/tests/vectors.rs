@@ -7,7 +7,7 @@
 //!
 //! Upstream: none
 
-use std::str;
+use std::{assert_matches, str};
 
 use php_value::{PhpString, Value};
 use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Token};
@@ -148,8 +148,8 @@ fn empty_match_retry_with_backreference_is_refused() {
         non_catchable: vec![r"(y)\1".into()],
         modifiers: "iu".into(),
     };
-    assert!(matches!(
+    assert_matches!(
         lexer.set_input("a"),
         Err(php2rust_doctrine_lexer::PcreError::Unsupported(_))
-    ));
+    );
 }
