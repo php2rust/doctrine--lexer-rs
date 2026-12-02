@@ -75,11 +75,10 @@ fn expected(json: &Json) -> Vec<Token<&'static str>> {
         .unwrap()
         .iter()
         .map(|token| {
-            let value = if let Some(s) = token[0].get("s") {
-                Value::from(PhpString::from(hex(s)))
-            } else {
-                Value::Int(token[0]["i"].as_i64().unwrap())
-            };
+            let value = token[0].get("s").map_or_else(
+                || Value::Int(token[0]["i"].as_i64().unwrap()),
+                |s| Value::from(PhpString::from(hex(s))),
+            );
             let type_ = token[1].as_str().map(|t| match t {
                 "int" => "int",
                 "operator" => "operator",
