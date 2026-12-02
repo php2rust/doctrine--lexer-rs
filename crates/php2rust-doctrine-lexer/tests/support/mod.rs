@@ -2,8 +2,6 @@
 //!
 //! Upstream: doctrine/lexer tests/ConcreteLexer.php tests/EnumLexer.php tests/MutableLexer.php tests/TokenType.php
 
-#![allow(dead_code, reason = "each test file uses some of the lexers")]
-
 use php_value::compare::loose_equals;
 use php_value::numeric::{is_numeric, string_to_int};
 use php_value::{PhpString, Value};
