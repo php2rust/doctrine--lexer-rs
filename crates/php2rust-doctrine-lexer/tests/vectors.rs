@@ -7,12 +7,12 @@
 //!
 //! Upstream: none
 
-use crate::support;
-
 use php_value::{PhpString, Value};
 use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Token};
 use serde_json::Value as Json;
 use support::ConcreteLexer;
+
+use crate::support;
 
 /// The recorder's `RawLexer`: the given patterns, no type, values left alone.
 struct RawLexer {

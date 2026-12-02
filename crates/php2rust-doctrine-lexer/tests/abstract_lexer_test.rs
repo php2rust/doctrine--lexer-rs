@@ -5,12 +5,12 @@
 //!
 //! Upstream: doctrine/lexer tests/AbstractLexerTest.php
 
-use crate::support;
-
 use php_value::numeric::{is_numeric, numeric_value};
 use php_value::{Number, PhpString, Value};
 use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Token};
 use support::{ConcreteLexer, EnumLexer, MutableLexer, TokenType};
+
+use crate::support;
 
 type ConcreteToken = Token<&'static str>;
 

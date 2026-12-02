@@ -157,9 +157,9 @@ impl Splitter {
             return 1;
         }
         match subject.get(at).copied().unwrap_or(0) {
-            0xF0..=0xFF => 4,
-            0xE0..=0xEF => 3,
-            0xC0..=0xDF => 2,
+            0xf0..=0xff => 4,
+            0xe0..=0xef => 3,
+            0xc0..=0xdf => 2,
             _ => 1,
         }
     }
