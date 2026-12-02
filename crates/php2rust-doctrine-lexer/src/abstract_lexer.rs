@@ -7,7 +7,8 @@
 //! Upstream: doctrine/lexer src/AbstractLexer.php
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, OnceLock, PoisonError};
+use std::slice;
+use std::sync::{Arc, Mutex, OnceLock};
 
 use php_regex::PcreError;
 use php_value::{PhpString, Value};
@@ -35,6 +36,10 @@ pub struct LexerState<T, V = Value> {
 }
 
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::disallowed_types,
+    reason = "lexers share the compiled pattern with the process-wide cache"
+)]
 enum Compiled {
     Regex(Arc<Splitter>),
     /// PHP warns and `preg_split()` returns `false`.
@@ -58,6 +63,7 @@ impl<T, V> Default for LexerState<T, V> {
 }
 
 impl<T, V> LexerState<T, V> {
+    /// An empty state: no input, no tokens, no compiled pattern yet.
     pub fn new() -> Self {
         Self::default()
     }
@@ -179,7 +185,7 @@ pub trait AbstractLexer {
         self.lexer()
             .lookahead
             .as_ref()
-            .is_some_and(|t| t.is_a(std::slice::from_ref(type_)))
+            .is_some_and(|t| t.is_a(slice::from_ref(type_)))
     }
 
     /// Checks whether any of the given tokens matches the current lookahead.
@@ -209,7 +215,7 @@ pub trait AbstractLexer {
             .lexer()
             .lookahead
             .as_ref()
-            .is_some_and(|t| !t.is_a(std::slice::from_ref(type_)))
+            .is_some_and(|t| !t.is_a(slice::from_ref(type_)))
         {
             self.move_next();
         }
@@ -316,30 +322,38 @@ fn compile(catchable: &[PhpString], non_catchable: &[PhpString], modifiers: &[u8
 }
 
 /// Compiled split patterns by body and modifiers.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the cache shares each compiled pattern with the lexers"
+)]
 type SplitterCache = HashMap<(Vec<u8>, Vec<u8>), Arc<Splitter>>;
 
 /// PHP keeps compiled patterns in a per-process cache (4096 entries); so
 /// does this port, so that a new lexer for the same patterns (the ORM makes
 /// one per query) does not compile them again.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the cache shares each compiled pattern with the lexers"
+)]
 fn cached_splitter(body: &[u8], modifiers: &[u8]) -> Result<Arc<Splitter>, PcreError> {
     const LIMIT: usize = 4096;
     static CACHE: OnceLock<Mutex<SplitterCache>> = OnceLock::new();
 
+    // A poisoned cache is only skipped: the pattern compiles again.
     let cache = CACHE.get_or_init(Mutex::default);
     let key = (body.to_vec(), modifiers.to_vec());
-    if let Some(splitter) = cache
-        .lock()
-        .unwrap_or_else(PoisonError::into_inner)
-        .get(&key)
+    if let Ok(cache) = cache.lock()
+        && let Some(splitter) = cache.get(&key)
     {
         return Ok(splitter.clone());
     }
     let splitter = Arc::new(Splitter::new(body, modifiers)?);
-    let mut cache = cache.lock().unwrap_or_else(PoisonError::into_inner);
-    if cache.len() >= LIMIT {
-        cache.clear();
+    if let Ok(mut cache) = cache.lock() {
+        if cache.len() >= LIMIT {
+            cache.clear();
+        }
+        cache.insert(key, splitter.clone());
     }
-    cache.insert(key, splitter.clone());
     Ok(splitter)
 }
 

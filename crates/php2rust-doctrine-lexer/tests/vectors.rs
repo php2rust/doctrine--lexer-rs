@@ -7,6 +7,8 @@
 //!
 //! Upstream: none
 
+use std::str;
+
 use php_value::{PhpString, Value};
 use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Token};
 use serde_json::Value as Json;
@@ -56,7 +58,7 @@ impl AbstractLexer for RawLexer {
 fn hex(json: &Json) -> Vec<u8> {
     let text = json.as_str().unwrap().as_bytes();
     text.chunks(2)
-        .map(|pair| u8::from_str_radix(std::str::from_utf8(pair).unwrap(), 16).unwrap())
+        .map(|pair| u8::from_str_radix(str::from_utf8(pair).unwrap(), 16).unwrap())
         .collect()
 }
 
