@@ -64,6 +64,7 @@ pub struct Token<T, V = Value> {
 }
 
 impl<T: PartialEq, V> Token<T, V> {
+    /// `new Token($value, $type, $position)`.
     pub fn new(value: impl Into<V>, type_: Option<T>, position: usize) -> Self {
         Self {
             value: value.into(),
