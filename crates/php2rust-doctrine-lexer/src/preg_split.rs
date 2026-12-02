@@ -24,7 +24,7 @@ use php_regex::{Groups, Pcre, PcreError};
 
 /// A compiled split pattern.
 #[derive(Debug, Clone)]
-pub(crate) struct Splitter {
+pub struct Splitter {
     regex: Pcre,
     body: Vec<u8>,
     modifiers: Vec<u8>,
@@ -35,7 +35,7 @@ pub(crate) struct Splitter {
 }
 
 /// Why the split has no result.
-pub(crate) enum SplitError {
+pub enum SplitError {
     /// `preg_split()` returned `false`: the subject is not UTF-8 under `/u`,
     /// or the backtracking limit was hit.
     Failed,
