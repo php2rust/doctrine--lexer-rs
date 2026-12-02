@@ -7,13 +7,7 @@
 //!
 //! Upstream: none
 
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers; a panic is a test failure"
-)]
-
-mod support;
+use crate::support;
 
 use php_value::{PhpString, Value};
 use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Token};

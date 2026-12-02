@@ -2,8 +2,6 @@
 //!
 //! Upstream: doctrine/lexer tests/TokenTest.php
 
-#![allow(non_snake_case)]
-
 use php_value::Value;
 use php2rust_doctrine_lexer::Token;
 

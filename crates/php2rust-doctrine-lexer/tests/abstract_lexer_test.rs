@@ -5,14 +5,7 @@
 //!
 //! Upstream: doctrine/lexer tests/AbstractLexerTest.php
 
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers; a panic is a test failure"
-)]
-#![allow(non_snake_case)]
-
-mod support;
+use crate::support;
 
 use php_value::numeric::{is_numeric, numeric_value};
 use php_value::{Number, PhpString, Value};
