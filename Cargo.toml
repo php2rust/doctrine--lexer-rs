@@ -77,6 +77,8 @@ missing_panics_doc = "warn"
 derive_partial_eq_without_eq = "warn"
 # `map_or_else` over a two-armed `if let` on an `Option`.
 option_if_let_else = "warn"
+# Plain `pub` inside private modules.
+redundant_pub_crate = "warn"
 
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from
