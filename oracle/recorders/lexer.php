@@ -1,7 +1,7 @@
 <?php
 // Records how doctrine/lexer's AbstractLexer splits inputs (its one
 // preg_split() call and the tokens built from it) for the Rust port:
-// crates/php2rust-doctrine-lexer/tests/data/lexer.json.
+// tests/data/lexer.json.
 //
 //   scripts/record.sh lexer
 //
