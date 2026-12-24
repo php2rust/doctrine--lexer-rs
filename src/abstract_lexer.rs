@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use php2rs_compatibility_tools::regex::PcreError;
 use php2rs_compatibility_tools::value::{PhpString, Value};
 
-use crate::preg_split::{SplitError, Splitter};
+use crate::preg_split::Splitter;
 use crate::token::{Literal, Token, TokenType};
 
 /// The properties of an `AbstractLexer`.
@@ -258,12 +258,10 @@ pub trait AbstractLexer {
         }
 
         let matches = match &self.lexer().regex {
-            Some(Compiled::Regex(splitter)) => match splitter.split(input) {
-                Ok(matches) => matches,
+            Some(Compiled::Regex(splitter)) => splitter
+                .split(input)
                 // Work around https://bugs.php.net/78122
-                Err(SplitError::Failed) => vec![(0, input.len())],
-                Err(SplitError::Unsupported(error)) => return Err(error),
-            },
+                .unwrap_or_else(|_| vec![(0, input.len())]),
             Some(Compiled::Unsupported(error)) => return Err(error.clone()),
             Some(Compiled::Invalid) | None => vec![(0, input.len())],
         };

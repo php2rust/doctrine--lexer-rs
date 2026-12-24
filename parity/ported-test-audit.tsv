@@ -8,7 +8,7 @@ tests/AbstractLexerTest.php	AbstractLexerTest::testGlimpse	tests/abstract_lexer_
 tests/AbstractLexerTest.php	AbstractLexerTest::testIsA	tests/abstract_lexer_test.rs::testIsA	reviewed	
 tests/AbstractLexerTest.php	AbstractLexerTest::testIsNextToken	tests/abstract_lexer_test.rs::testIsNextToken	reviewed	
 tests/AbstractLexerTest.php	AbstractLexerTest::testIsNextTokenAny	tests/abstract_lexer_test.rs::testIsNextTokenAny	reviewed	
-tests/AbstractLexerTest.php	AbstractLexerTest::testMarkerAnnotationLocaleTr	tests/abstract_lexer_test.rs::testMarkerAnnotationLocaleTr	reviewed	setlocale() left out: the port has no locale (docs/differences.md No. 10)
+tests/AbstractLexerTest.php	AbstractLexerTest::testMarkerAnnotationLocaleTr	tests/abstract_lexer_test.rs::testMarkerAnnotationLocaleTr	reviewed	setlocale() left out: the port has no locale (docs/differences.md No. 9)
 tests/AbstractLexerTest.php	AbstractLexerTest::testMoveNext	tests/abstract_lexer_test.rs::testMoveNext	reviewed	
 tests/AbstractLexerTest.php	AbstractLexerTest::testPeek	tests/abstract_lexer_test.rs::testPeek	reviewed	
 tests/AbstractLexerTest.php	AbstractLexerTest::testResetPeek	tests/abstract_lexer_test.rs::testResetPeek	reviewed	

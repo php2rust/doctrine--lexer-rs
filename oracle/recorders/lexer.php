@@ -87,6 +87,8 @@ $lexers = [
     'extended' => [["[a-z]+ # word\n", "\\d* # digits\n"], ['\s+'], 'iux'],
     'extended_open_comment' => [['[a-z]+ # word', '\d* # digits'], ['\s+'], 'iux'],
     'backreference' => [['(a)\2', '[b-z]+'], ['\s+'], 'iu'],
+    'empty_and_backreference' => [['x*'], ['(y)\2'], 'iu'],
+    'empty_backreference' => [['(a)\2|'], ['\s+'], 'iu'],
     'invalid' => [['('], ['\s+'], 'iu'],
     // The first unescaped slash ends the pattern: PHP rejects the rest.
     'slash' => [['a/b', 'c'], ['\s+'], 'iu'],
