@@ -20,7 +20,7 @@
 
 use std::sync::OnceLock;
 
-use php_regex::{Groups, Pcre, PcreError};
+use php2rs_compatibility_tools::regex::{Groups, Pcre, PcreError};
 
 /// A compiled split pattern.
 #[derive(Debug, Clone)]

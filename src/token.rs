@@ -2,7 +2,7 @@
 //!
 //! Upstream: doctrine/lexer src/Token.php
 
-use php_value::{PhpString, Value};
+use php2rs_compatibility_tools::value::{PhpString, Value};
 
 /// What `AbstractLexer::getLiteral()` needs to know about a token type
 /// (`T of UnitEnum|string|int`).

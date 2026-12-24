@@ -10,8 +10,8 @@ use std::collections::HashMap;
 use std::slice;
 use std::sync::{Arc, Mutex, OnceLock};
 
-use php_regex::PcreError;
-use php_value::{PhpString, Value};
+use php2rs_compatibility_tools::regex::PcreError;
+use php2rs_compatibility_tools::value::{PhpString, Value};
 
 use crate::preg_split::{SplitError, Splitter};
 use crate::token::{Literal, Token, TokenType};

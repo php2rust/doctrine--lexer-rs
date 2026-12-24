@@ -5,9 +5,9 @@
 //!
 //! Upstream: doctrine/lexer tests/AbstractLexerTest.php
 
-use php_value::numeric::{is_numeric, numeric_value};
-use php_value::{Number, PhpString, Value};
-use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Token};
+use php2rs_compatibility_tools::value::numeric::{is_numeric, numeric_value};
+use php2rs_compatibility_tools::value::{Number, PhpString, Value};
+use php2rs_doctrine_lexer::{AbstractLexer, LexerState, Token};
 use support::{ConcreteLexer, EnumLexer, MutableLexer, TokenType};
 
 use crate::support;

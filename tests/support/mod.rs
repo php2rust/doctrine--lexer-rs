@@ -2,10 +2,10 @@
 //!
 //! Upstream: doctrine/lexer tests/ConcreteLexer.php tests/EnumLexer.php tests/MutableLexer.php tests/TokenType.php
 
-use php_value::compare::loose_equals;
-use php_value::numeric::{is_numeric, string_to_int};
-use php_value::{PhpString, Value};
-use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Literal, TokenType as TokenTypeTrait};
+use php2rs_compatibility_tools::value::compare::loose_equals;
+use php2rs_compatibility_tools::value::numeric::{is_numeric, string_to_int};
+use php2rs_compatibility_tools::value::{PhpString, Value};
+use php2rs_doctrine_lexer::{AbstractLexer, LexerState, Literal, TokenType as TokenTypeTrait};
 
 /// `in_array($value, ['=', '<', '>'])`.
 fn is_operator(value: &Value) -> bool {

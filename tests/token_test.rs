@@ -2,8 +2,8 @@
 //!
 //! Upstream: doctrine/lexer tests/TokenTest.php
 
-use php_value::Value;
-use php2rust_doctrine_lexer::Token;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_doctrine_lexer::Token;
 
 #[test]
 fn testIsA() {
