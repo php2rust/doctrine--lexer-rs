@@ -1,12 +1,12 @@
 # Doctrine Lexer
 
-Private workspace crate: a port of `doctrine/lexer` 3.0.3 (`71d305ea`), the
+A port of `doctrine/lexer` 3.0.3 (`71d305ea`), the
 base of the ORM's DQL lexer. MIT; Doctrine source and tests copyright the
 Doctrine Project. Unofficial, not affiliated with or endorsed by Doctrine.
 
 ```rust
-use php2rust_doctrine_lexer::{AbstractLexer, LexerState};
-use php_value::{PhpString, Value};
+use php2rs_doctrine_lexer::{AbstractLexer, LexerState};
+use php2rs_compatibility_tools::value::{PhpString, Value};
 
 #[derive(Default)]
 struct Lexer {

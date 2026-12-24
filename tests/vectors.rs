@@ -10,8 +10,8 @@
 
 use std::{assert_matches, str};
 
-use php_value::{PhpString, Value};
-use php2rust_doctrine_lexer::{AbstractLexer, LexerState, Token};
+use php2rs_compatibility_tools::value::{PhpString, Value};
+use php2rs_doctrine_lexer::{AbstractLexer, LexerState, Token};
 use serde_json::Value as Json;
 use support::ConcreteLexer;
 
@@ -151,7 +151,7 @@ fn empty_match_retry_with_backreference_is_refused() {
     };
     assert_matches!(
         lexer.set_input("a"),
-        Err(php2rust_doctrine_lexer::PcreError::Unsupported(_))
+        Err(php2rs_doctrine_lexer::PcreError::Unsupported(_))
     );
 }
 
@@ -192,6 +192,6 @@ fn an_untranslated_pattern_is_refused() {
     };
     assert_matches!(
         lexer.set_input("(a)"),
-        Err(php2rust_doctrine_lexer::PcreError::Unsupported(_))
+        Err(php2rs_doctrine_lexer::PcreError::Unsupported(_))
     );
 }

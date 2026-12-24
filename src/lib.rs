@@ -17,5 +17,5 @@ mod preg_split;
 mod token;
 
 pub use abstract_lexer::{AbstractLexer, LexerState};
-pub use php_regex::PcreError;
+pub use php2rs_compatibility_tools::regex::PcreError;
 pub use token::{Literal, Token, TokenType};

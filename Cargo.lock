@@ -121,29 +121,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
-name = "php2rust-doctrine-lexer"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "php2rust-regex",
- "php2rust-value",
+ "fancy-regex",
+ "getrandom",
+ "jiff",
+]
+
+[[package]]
+name = "php2rs-doctrine-lexer"
+version = "0.1.0+3.0.3"
+dependencies = [
+ "php2rs-compatibility-tools",
  "serde_json",
 ]
 
 [[package]]
-name = "php2rust-regex"
+name = "php2rust-doctrine-lexer"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
 dependencies = [
- "fancy-regex",
-]
-
-[[package]]
-name = "php2rust-value"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
-dependencies = [
- "getrandom",
- "jiff",
+ "php2rs-doctrine-lexer",
 ]
 
 [[package]]
