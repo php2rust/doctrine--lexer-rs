@@ -88,6 +88,13 @@ $lexers = [
     'extended_open_comment' => [['[a-z]+ # word', '\d* # digits'], ['\s+'], 'iux'],
     'backreference' => [['(a)\2', '[b-z]+'], ['\s+'], 'iu'],
     'invalid' => [['('], ['\s+'], 'iu'],
+    // The first unescaped slash ends the pattern: PHP rejects the rest.
+    'slash' => [['a/b', 'c'], ['\s+'], 'iu'],
+    'escaped_slash' => [['a\/b', 'c'], ['\s+'], 'iu'],
+    'unknown_modifier' => [['a'], ['\s+'], 'iuk'],
+    'nul_byte' => [["a\0b", 'c'], ['\s+'], 'iu'],
+    'no_catchable' => [[], ['\s+'], 'iu'],
+    'no_non_catchable' => [['a'], [], 'iu'],
 ];
 
 $inputs = require __DIR__ . '/lexer_inputs.php';

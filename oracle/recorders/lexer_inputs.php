@@ -11,7 +11,7 @@ $fixed = [
     'abcd', 'cd c', 'bbb ccc d',
     "SELECT u FROM App\\Entity\\User u WHERE u.id = :id AND u.name = 'x''y' -- end",
     'SELECT a:b FROM c WHERE d = ?1 OR e = ?', '@ODM\\Id', '@Foo("bar", 1.5e-3)', "'open",
-    "\x00", "a\x00b", "\xFF\xFE",
+    "\x00", "a\x00b", "\xFF\xFE", 'a/b c', "a\x00bc", 'bab',
 ];
 
 mt_srand(20261126);
