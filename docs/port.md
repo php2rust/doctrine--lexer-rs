@@ -47,17 +47,7 @@ assert_eq!(6, lexer.peek().unwrap().position); // "="
 |---|---|---|
 | `Token`: value, type, byte position; `isA()` (strict `in_array()`) | `Token.php` | TokenTest (1) |
 | `AbstractLexer` as a trait over a `LexerState`: `setInput()`, `reset()`, `resetPeek()`, `resetPosition()` (a byte offset: the first token at or after it), `getInputUntilPosition()` (`substr()`), `isNextToken()`, `isNextTokenAny()`, `moveNext()`, `skipUntil()`, `isA()`, `peek()`, `glimpse()`, `getLiteral()` (enum case, class constant, or the token) | `AbstractLexer.php` | AbstractLexerTest (18) |
-| `scan()`: one PCRE `/(c1)\|(c2)\|n1\|n2/` + `getModifiers()` (`iu`), split as `preg_split()` with `NO_EMPTY \| DELIM_CAPTURE \| OFFSET_CAPTURE` (groups of non-catchable patterns are tokens too; the retry for a non-empty match after an empty one); the whole input as one token when PHP's `preg_split()` returns `false` (invalid UTF-8 under `/u`, an invalid pattern, the backtracking limit); `getType()` may change the value; compiled patterns kept in a per-process cache of 4,096 entries, as PHP's PCRE cache keeps them | `AbstractLexer.php` | AbstractLexerTest; 6,034 recorded splits: 431 inputs x 14 lexers (`tests/data/lexer.json`, oracle/recorders/lexer.php, `tests/vectors.rs`) |
+| `scan()`: one PCRE `/(c1)\|(c2)\|n1\|n2/` + `getModifiers()` (`iu`), split as `preg_split()` with `NO_EMPTY \| DELIM_CAPTURE \| OFFSET_CAPTURE` (groups of non-catchable patterns are tokens too; the retry for a non-empty match after an empty one); the whole input as one token when PHP's `preg_split()` returns `false` (invalid UTF-8 under `/u`, an invalid pattern, the backtracking limit); `getType()` may change the value; compiled patterns kept in a per-process cache of 4,096 entries, as PHP's PCRE cache keeps them | `AbstractLexer.php` | AbstractLexerTest; 8,680 recorded splits: 434 inputs x 20 lexers (`tests/data/lexer.json`, oracle/recorders/lexer.php, `tests/vectors.rs`) |
 
-Not reproduced, and so not claimed:
-
-- PHP's warning for an invalid pattern (`preg_split(): Compilation failed: ...`).
-- Patterns `php_regex` does not translate (recursion, conditionals, verbs,
-  ...): `setInput()` returns `PcreError::Unsupported` instead of tokens. So
-  does an empty match in patterns that contain a backreference, whose
-  non-empty retry this port cannot build.
-- Locales: patterns behave the same under every `setlocale()`.
-- Reading `$lookahead`, `$token` or the input before the first `setInput()`
-  or `reset()` (an `Error` in PHP) gives `None` and `""`.
-- `getLiteral()` sees the class constants the lexer lists in
-  `AbstractLexer::constants()`, not reflection.
+The differences from PHP, with their reasons and tests, are in
+[differences.md](differences.md).

@@ -1,0 +1,20 @@
+upstream file	upstream test	rust test	audit status	notes
+tests/AbstractLexerTest.php	AbstractLexerTest::testAddCatchablePatternsToMutableLexer	tests/abstract_lexer_test.rs::testAddCatchablePatternsToMutableLexer	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testCanTokenizeFloatValue	tests/abstract_lexer_test.rs::testCanTokenizeFloatValue	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testGetInputUntilPosition	tests/abstract_lexer_test.rs::testGetInputUntilPosition	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testGetLiteral	tests/abstract_lexer_test.rs::testGetLiteral	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testGetLiteralWithEnumLexer	tests/abstract_lexer_test.rs::testGetLiteralWithEnumLexer	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testGlimpse	tests/abstract_lexer_test.rs::testGlimpse	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testIsA	tests/abstract_lexer_test.rs::testIsA	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testIsNextToken	tests/abstract_lexer_test.rs::testIsNextToken	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testIsNextTokenAny	tests/abstract_lexer_test.rs::testIsNextTokenAny	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testMarkerAnnotationLocaleTr	tests/abstract_lexer_test.rs::testMarkerAnnotationLocaleTr	reviewed	setlocale() left out: the port has no locale (docs/differences.md No. 10)
+tests/AbstractLexerTest.php	AbstractLexerTest::testMoveNext	tests/abstract_lexer_test.rs::testMoveNext	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testPeek	tests/abstract_lexer_test.rs::testPeek	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testResetPeek	tests/abstract_lexer_test.rs::testResetPeek	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testResetPosition	tests/abstract_lexer_test.rs::testResetPosition	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testResetPositionByTokenPosition	tests/abstract_lexer_test.rs::testResetPositionByTokenPosition	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testResetPositionPastTheLastToken	tests/abstract_lexer_test.rs::testResetPositionPastTheLastToken	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testSkipUntil	tests/abstract_lexer_test.rs::testSkipUntil	reviewed	
+tests/AbstractLexerTest.php	AbstractLexerTest::testUtf8Mismatch	tests/abstract_lexer_test.rs::testUtf8Mismatch	reviewed	
+tests/TokenTest.php	TokenTest::testIsA	tests/token_test.rs::testIsA	reviewed	
