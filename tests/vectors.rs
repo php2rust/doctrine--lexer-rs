@@ -1,10 +1,10 @@
-//! The tokens PHP 8.4.27 makes of 434 inputs with twenty lexers
+//! The tokens PHP 8.4.27 makes of 434 inputs with 22 lexers
 //! (tests/data/lexer.json, oracle/recorders/lexer.php): `scan()`'s
 //! `preg_split()` with the upstream tests' patterns, the ORM's DQL
 //! patterns, without `/u`, under `/x`, with empty and lazy matches, groups
-//! in the non-catchable patterns, a backreference, an escaped slash, a NUL
-//! byte and no patterns of one kind, and invalid patterns
-//! (one token, PHP's warning not reproduced); `ConcreteLexer::getType()`.
+//! in the non-catchable patterns, backreferences (also with empty
+//! matches), an escaped slash, a NUL byte and no patterns of one kind, and
+//! invalid patterns (one token, PHP's warning not reproduced); `ConcreteLexer::getType()`.
 //!
 //! Upstream: none
 
@@ -136,23 +136,7 @@ fn lexers_split_as_php() {
             checked += 1;
         }
     }
-    assert_eq!(20 * 434, checked);
-}
-
-/// After an empty match PCRE retries for a non-empty one at the same place;
-/// with a backreference in the patterns this port cannot, and says so.
-#[test]
-fn empty_match_retry_with_backreference_is_refused() {
-    let mut lexer = RawLexer {
-        state: LexerState::new(),
-        catchable: vec!["x*".into()],
-        non_catchable: vec![r"(y)\1".into()],
-        modifiers: "iu".into(),
-    };
-    assert_matches!(
-        lexer.set_input("a"),
-        Err(php2rs_doctrine_lexer::PcreError::Unsupported(_))
-    );
+    assert_eq!(22 * 434, checked);
 }
 
 /// The tokens a lexer hands out are copies: a change to one is not seen by
