@@ -4,7 +4,26 @@
 
 _php2rust is an independent project. It is not affiliated with, or endorsed by, the authors of the original PHP software._
 
-# doctrine--lexer-rs
+# php2rs-doctrine-lexer
+
+An unofficial Rust port of [doctrine/lexer](https://github.com/doctrine/lexer)
+3.0.3: the base of a lexer that splits an input with one regular expression,
+and its tokens.
+
+[Documentation](https://docs.rs/php2rs-doctrine-lexer) ·
+[Source](https://github.com/php2rust/doctrine--lexer-rs) ·
+[Original PHP package](https://github.com/doctrine/lexer)
+
+```toml
+[dependencies]
+php2rs-doctrine-lexer = "0.1.0"
+```
+
+- [What is ported, with an example](docs/port.md)
+- [The differences from PHP](docs/differences.md)
+
+Not affiliated with or endorsed by the Doctrine Project. See LICENSE and
+LICENSE-UPSTREAM for the MIT licenses and copyright notices.
 
 ## Purpose
 
@@ -20,10 +39,6 @@ packages.** They provide building blocks for converting applications to Rust;
 they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
-
-An unofficial partial Rust port of [doctrine/lexer](https://github.com/doctrine/lexer). The upstream revision and current scope are recorded in `parity/packages.tsv` and the [port notes](docs/port.md).
-
-Not affiliated with or endorsed by the Doctrine Project. See LICENSE and LICENSE-UPSTREAM for the MIT licenses and copyright notices.
 
 ## Checks
 
