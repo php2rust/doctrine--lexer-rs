@@ -1,6 +1,7 @@
 //! `preg_split($regex, $input, -1, PREG_SPLIT_NO_EMPTY |
 //! PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_OFFSET_CAPTURE)`, the one call
-//! `AbstractLexer::scan()` makes, on top of `php_regex` (which has no
+//! `AbstractLexer::scan()` makes, on top of the module `regex` of
+//! php2rs-compatibility-tools (which has no
 //! `preg_split()` yet). Written from PHP's manual and checked against PHP
 //! 8.4.27 (`tests/data/lexer.json`, oracle/recorders/lexer.php).
 //!

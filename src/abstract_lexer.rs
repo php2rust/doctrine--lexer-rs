@@ -44,7 +44,8 @@ enum Compiled {
     Regex(Arc<Splitter>),
     /// PHP warns and `preg_split()` returns `false`.
     Invalid,
-    /// A pattern `php_regex` does not translate.
+    /// A pattern that the regular expressions of
+    /// php2rs-compatibility-tools do not support.
     Unsupported(PcreError),
 }
 
@@ -72,7 +73,7 @@ impl<T, V> LexerState<T, V> {
 /// `Doctrine\Common\Lexer\AbstractLexer`.
 ///
 /// `scan()` (and so `setInput()`) returns `Err` only for a pattern that
-/// PHP accepts and `php_regex` does not translate
+/// PHP accepts and php2rs-compatibility-tools does not support
 /// ([`PcreError::Unsupported`]); a pattern PHP rejects makes the whole
 /// input one token, as PHP's `false` from `preg_split()` does.
 pub trait AbstractLexer {

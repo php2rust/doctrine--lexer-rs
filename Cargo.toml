@@ -3,14 +3,16 @@ name = "php2rs-doctrine-lexer"
 # This crate's own version, then the version of doctrine/lexer it ports.
 version = "0.1.0+3.0.3"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of doctrine/lexer to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of doctrine/lexer: the base of a lexer that splits an input with one regular expression, and its tokens. Part of https://php2rust.io. Source: https://github.com/php2rust/doctrine--lexer-rs. Original: https://github.com/doctrine/lexer"
 repository = "https://github.com/php2rust/doctrine--lexer-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "doctrine", "lexer"]
+categories = ["parser-implementations"]
 include = ["/src", "/docs/port.md", "/README.md", "/LICENSE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
